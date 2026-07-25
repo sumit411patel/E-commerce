@@ -40,14 +40,33 @@ app.use(
 );
 
 // ─── CORS ─────────────────────────────────────────────────────────────────────
+// ─── CORS ─────────────────────────────────────────────────────────────────────
+const allowedOrigins = [
+  process.env.FRONTEND_URL,
+  "http://localhost:5173",
+  "http://localhost:3000",
+];
+
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173",
-    credentials: true, // Allow cookies (JWT refresh tokens)
+    origin: (origin, callback) => {
+      // Allow requests with no origin (e.g., Postman, mobile apps)
+      if (!origin) return callback(null, true);
+      
+      // Allow localhost or explicit FRONTEND_URL
+      if (allowedOrigins.includes(origin)) return callback(null, true);
+      
+      // Allow ANY vercel deployment domain (*.vercel.app)
+      if (/\.vercel\.app$/.test(origin)) return callback(null, true);
+
+      return callback(new Error("CORS policy violation: " + origin), false);
+    },
+    credentials: true, // Allow cookies (JWT tokens)
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
 );
+
 
 // ─── Global Rate Limiter ──────────────────────────────────────────────────────
 const globalLimiter = rateLimit({
