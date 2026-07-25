@@ -1,0 +1,3 @@
+# This file keeps the uploads directory tracked by Git.
+# Actual uploaded files go directly to Cloudinary and are never stored here long-term.
+# Multer uses this folder as a temporary staging area before Cloudinary upload.
