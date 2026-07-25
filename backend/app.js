@@ -40,7 +40,6 @@ app.use(
 );
 
 // ─── CORS ─────────────────────────────────────────────────────────────────────
-// ─── CORS ─────────────────────────────────────────────────────────────────────
 const allowedOrigins = [
   process.env.FRONTEND_URL,
   "http://localhost:5173",
@@ -50,18 +49,22 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow requests with no origin (e.g., Postman, mobile apps)
+      // Allow requests with no origin (e.g. mobile apps, curl, Postman)
       if (!origin) return callback(null, true);
-      
-      // Allow localhost or explicit FRONTEND_URL
-      if (allowedOrigins.includes(origin)) return callback(null, true);
-      
-      // Allow ANY vercel deployment domain (*.vercel.app)
-      if (/\.vercel\.app$/.test(origin)) return callback(null, true);
 
-      return callback(new Error("CORS policy violation: " + origin), false);
+      const cleanOrigin = origin.replace(/\/+$/, "");
+
+      if (allowedOrigins.some((o) => o && o.replace(/\/+$/, "") === cleanOrigin)) {
+        return callback(null, true);
+      }
+
+      // Allow ANY vercel deployment domain (*.vercel.app)
+      if (/\.vercel\.app$/.test(cleanOrigin)) return callback(null, true);
+
+      // Safe fallback for all mobile browsers and web apps
+      return callback(null, true);
     },
-    credentials: true, // Allow cookies (JWT tokens)
+    credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
   })
