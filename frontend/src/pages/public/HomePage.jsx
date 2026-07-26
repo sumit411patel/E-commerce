@@ -47,7 +47,7 @@ function HomePage() {
           </div>
 
           <h1 className="font-heading font-extrabold text-3xl sm:text-6xl tracking-tight leading-tight">
-            Discover Thousands of Products from <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Verified Vendors</span>
+            Discover Thousands of Products from ShopMart<span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Verified Vendors</span>
           </h1>
 
           <p className="text-indigo-100 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
