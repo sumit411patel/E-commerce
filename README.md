@@ -1,18 +1,8 @@
-# 🛒 ShopMart — Multi-Vendor E-Commerce Marketplace
+#  ShopMart — Multi-Vendor E-Commerce Marketplace
 
 A full-stack, production-ready Multi-Vendor E-Commerce platform built with the **MERN Stack** (MongoDB Atlas, Express.js, React.js + Vite, Node.js). Features role-based access control for Admins, Salespersons (Vendors), and Customers, real-time analytics, Cloudinary media management, and Razorpay payment integration.
 
----
-
-## 📸 Screenshots
-
-| Admin Dashboard | Product Showcase | Analytics & Reports |
-| :---: | :---: | :---: |
-| ![Admin Dashboard](docs/screenshots/dashboard.png) | ![Product Showcase](docs/screenshots/product-page.png) | ![Analytics & Reports](docs/screenshots/analytics.png) |
-
----
-
-## 🛠️ Tech Stack Used
+## Tech Stack Used
 
 ### **Frontend**
 - **Framework**: React 18 (Vite)
@@ -38,32 +28,32 @@ A full-stack, production-ready Multi-Vendor E-Commerce platform built with the *
 
 ---
 
-## 🔑 Test Credentials (Role-Based Access)
+## Test Credentials (Role-Based Access)
 
 Use these pre-configured test accounts to test different roles across the application:
 
 | Role | Email | Password | Allowed Capabilities |
 | :--- | :--- | :--- | :--- |
 | **Admin** | `admin@gmail.com` | `Spatel@1234#` | Full platform control, approve/reject products, manage categories, user management, global sales analytics. |
-| **Salesperson (Vendor)** | `spatel04112003@gmail.com` | `Spatel@1234#` | Manage own store products, track store revenue & orders, view product sales reports. |
-| **Customer** | `sumit411patel@gmail.com` | `Spatel@1234#` | Browse catalog, add to cart & wishlist, checkout via Razorpay, write reviews, track orders. |
+| **Salesperson (Vendor)** | `harsh@gmail.com` | `Spatel@1234#` | Manage own store products, track store revenue & orders, view product sales reports. |
+| **Customer** | `darshan@gmail.com` | `Spatel@1234#` | Browse catalog, add to cart & wishlist, checkout via Razorpay, write reviews, track orders. |
 
 ---
 
-## ⚙️ Local Setup Instructions
+## Local Setup Instructions
 
 ### Prerequisites
 - Node.js (v18.x or later)
 - Git
 - MongoDB Atlas Account or Local MongoDB
 
-### 1️⃣ Clone the Repository
+### 1️. Clone the Repository
 ```bash
 git clone https://github.com/sumit411patel/E-commerce.git
 cd E-commerce
 ```
 
-### 2️⃣ Backend Setup
+### 2️. Backend Setup
 ```bash
 # Navigate to backend directory
 cd backend
@@ -97,7 +87,7 @@ npm run dev
 # Backend runs on http://localhost:5000
 ```
 
-### 3️⃣ Frontend Setup
+### 3. Frontend Setup
 Open a new terminal window:
 ```bash
 # Navigate to frontend directory
@@ -119,7 +109,7 @@ npm run dev
 
 ---
 
-## 🚀 Cloud Deployment Guide
+## Cloud Deployment Guide
 
 ### **Deploying Backend to Render**
 1. Create a **Web Service** on [Render](https://render.com).
@@ -135,9 +125,3 @@ npm run dev
 3. Framework Preset: `Vite`
 4. Environment Variables: Set `VITE_API_URL` to your Render API URL (e.g. `https://your-api.onrender.com/api`).
 5. Deploy!
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License**.
