@@ -56,3 +56,4 @@ desktop.ini
 # ========================
 backend/uploads/*
 !backend/uploads/.gitkeep
+ptoduct images
