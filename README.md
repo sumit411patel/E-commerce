@@ -26,20 +26,6 @@ A full-stack, production-ready Multi-Vendor E-Commerce platform built with the *
 - **Backend Hosting**: [Render](https://render.com)
 - **Database**: [MongoDB Atlas Cloud](https://mongodb.com/atlas)
 
----
-
-## Test Credentials (Role-Based Access)
-
-Use these pre-configured test accounts to test different roles across the application:
-
-| Role | Email | Password | Allowed Capabilities |
-| :--- | :--- | :--- | :--- |
-| **Admin** | `admin@gmail.com` | `Spatel@1234#` | Full platform control, approve/reject products, manage categories, user management, global sales analytics. |
-| **Salesperson (Vendor)** | `harsh@gmail.com` | `Spatel@1234#` | Manage own store products, track store revenue & orders, view product sales reports. |
-| **Customer** | `darshan@gmail.com` | `Spatel@1234#` | Browse catalog, add to cart & wishlist, checkout via Razorpay, write reviews, track orders. |
-
----
-
 ## Local Setup Instructions
 
 ### Prerequisites
